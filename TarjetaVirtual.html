@@ -1,0 +1,1316 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Tarjeta Virtual M</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+:root {
+    --green: #173b30;
+    --dark-green: #10271f;
+    --gold: #c6a46b;
+    --pink: #d98d9c;
+    --wine: #632b38;
+    --cream: #f1e5ce;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at center, #315343 0%, #142c24 65%, #091710 100%);
+    color: var(--cream);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+html {
+    min-height: 100%;
+}
+
+/* FONDO */
+
+.background-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 20% 20%, #d6a85b18, transparent 30%),
+        radial-gradient(circle at 80% 70%, #b65d781c, transparent 35%);
+}
+
+/* TARJETA */
+
+.container {
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 12px;
+    position: relative;
+}
+
+.card {
+    position: relative;
+    min-height: calc(100vh - 24px);
+    background: linear-gradient(145deg, #234b3b, #10291f 75%);
+    border: 5px double var(--gold);
+    outline: 1px solid #d9bb7c;
+    outline-offset: 7px;
+    box-shadow: 0 20px 70px #0009, inset 0 0 50px #0005;
+    overflow: hidden;
+}
+
+/* DECORACIÓN */
+
+.card::before,
+.card::after {
+    content: "✧";
+    position: absolute;
+    color: var(--gold);
+    font-size: 55px;
+    z-index: 5;
+}
+
+.card::before {
+    top: 12px;
+    left: 18px;
+}
+
+.card::after {
+    bottom: 12px;
+    right: 18px;
+}
+
+.top-decoration {
+    text-align: center;
+    color: var(--gold);
+    letter-spacing: 8px;
+    padding-top: 24px;
+    font-size: 13px;
+}
+
+.heading {
+    text-align: center;
+    position: relative;
+    z-index: 3;
+    margin-top: 8px;
+}
+
+.heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 6vw, 62px);
+    font-weight: 500;
+    letter-spacing: 5px;
+    margin: 5px 0;
+    color: #ead5aa;
+    text-shadow: 0 2px 15px #d6a85b45;
+}
+
+.heading p {
+    color: #d6b986;
+    font-size: 16px;
+    letter-spacing: 5px;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+/* ESCENA */
+
+.scene {
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 245px);
+    min-height: 590px;
+    margin-top: 5px;
+}
+
+/* LUZ DE FONDO */
+
+.ambient-light {
+    position: absolute;
+    width: 500px;
+    height: 350px;
+    left: 50%;
+    top: 30px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, #d7a65c24, transparent 70%);
+}
+
+/* MESA */
+
+.table {
+    position: absolute;
+    bottom: 55px;
+    left: 5%;
+    width: 90%;
+    height: 125px;
+    background: linear-gradient(180deg, #72452f, #3c241c);
+    border-top: 7px solid #a4774c;
+    border-radius: 8px 8px 2px 2px;
+    box-shadow: 0 20px 35px #0007;
+    z-index: 2;
+}
+
+.table::before {
+    content: "";
+    position: absolute;
+    top: 12px;
+    width: 100%;
+    height: 2px;
+    background: #c18d5b40;
+}
+
+.table::after {
+    content: "";
+    position: absolute;
+    width: 95%;
+    height: 100%;
+    left: 2.5%;
+    top: 18px;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        #25160f35 3px,
+        transparent 5px,
+        transparent 17px
+    );
+}
+
+/* GATO */
+
+.cat-scene {
+    position: absolute;
+    width: 680px;
+    height: 810px;
+    left: 50%;
+    bottom: 0px;
+    transform: translateX(-50%);
+    z-index: 4;
+    cursor: pointer;
+    filter: drop-shadow(0 8px 12px #0005);
+}
+
+.cat-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* EFECTO VITRAL */
+
+.glass-piece {
+    stroke: #d9bb7c;
+    stroke-width: 4;
+    stroke-linejoin: round;
+}
+
+.cat-outline {
+    stroke: #d5b77c;
+    stroke-width: 7;
+    stroke-linejoin: round;
+}
+
+/* ANIMACIÓN DE BEBER */
+
+.sip-group {
+    transform-box: fill-box;
+    transform-origin: 50% 90%;
+    transition: transform .65s cubic-bezier(.2,.8,.3,1);
+}
+
+.cat-scene:hover .sip-group {
+    transform: rotate(-28deg) translate(-4px, -5px);
+}
+
+.cat-head {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    transition: transform .5s ease;
+}
+
+.cat-scene:hover .cat-head {
+    transform: rotate(-5deg);
+}
+
+.cat-scene:hover {
+    animation: happy 1.2s ease-in-out infinite;
+}
+
+@keyframes happy {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -4px; }
+}
+
+/* TOCADISCOS */
+
+.turntable {
+    position: absolute;
+    z-index: 4;
+    width: 290px;
+    height: 180px;
+    left: 8%;
+    bottom: 145px;
+    background: linear-gradient(145deg, #603b2b, #2a1b18);
+    border: 4px solid #c19b63;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px #0008;
+    padding: 12px;
+}
+
+.turntable::before {
+    content: "THE MIDNIGHT RECORDS";
+    position: absolute;
+    left: 10px;
+    bottom: 7px;
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: #d6b986;
+}
+
+.vinyl {
+    position: absolute;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: repeating-radial-gradient(
+        circle,
+        #171717 0px,
+        #272727 2px,
+        #101010 4px,
+        #333 5px
+    );
+    top: 8px;
+    left: 15px;
+    border: 3px solid #080808;
+    animation: spin 5s linear infinite;
+}
+
+.vinyl::before {
+    content: "";
+    position: absolute;
+    width: 38px;
+    height: 38px;
+    background: radial-gradient(circle, #e6c58c 0 3px, #742d3b 4px 100%);
+    border: 2px solid #d6b986;
+    border-radius: 50%;
+    top: 37px;
+    left: 37px;
+}
+
+.vinyl::after {
+    content: "MJ";
+    position: absolute;
+    top: 47px;
+    left: 44px;
+    color: #f5dfb5;
+    font-family: serif;
+    font-size: 12px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.record-label {
+    position: absolute;
+    right: 13px;
+    top: 30px;
+    color: #e5c999;
+    font-size: 10px;
+    text-align: center;
+    line-height: 1.5;
+    letter-spacing: 1px;
+}
+
+.record-label span {
+    display: block;
+    color: #d58a91;
+    font-size: 12px;
+}
+
+.needle {
+    position: absolute;
+    width: 65px;
+    height: 5px;
+    background: #d4b77e;
+    right: 9px;
+    top: 28px;
+    transform: rotate(40deg);
+    transform-origin: right center;
+    border-radius: 5px;
+}
+
+/* LIRIOS */
+
+.lily {
+    position: absolute;
+    z-index: 3;
+    width: 165px;
+    height: 205px;
+    bottom: 48px;
+    right: 2%;
+    filter: drop-shadow(0 7px 8px #0007);
+    pointer-events: none;
+}
+
+.lily svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.lily-left {
+    left: 29%;
+    right: auto;
+    bottom: 18px;
+    width: 112px;
+    height: 145px;
+    transform: rotate(-17deg);
+}
+
+/* CINE: PELÍCULA FOTOGRÁFICA */
+
+.film-strip {
+    position: absolute;
+    z-index: 2;
+    top: 28px;
+    right: 8%;
+    width: 250px;
+    height: 82px;
+    padding: 12px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 7px;
+    background: linear-gradient(180deg, #302c29, #111513 48%, #292522);
+    border-top: 5px solid #171513;
+    border-bottom: 5px solid #171513;
+    box-shadow: 0 7px 14px #0008, inset 0 1px #8d806c55, inset 0 -1px #8d806c55;
+    transform: rotate(7deg);
+    opacity: .98;
+}
+
+.film-strip::before,
+.film-strip::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: repeating-linear-gradient(90deg, #d8c7a0 0 9px, transparent 9px 18px);
+    opacity: .9;
+}
+
+.film-strip::before { top: -5px; }
+.film-strip::after { bottom: -5px; }
+
+.film-strip span {
+    position: relative;
+    flex: 1;
+    height: 48px;
+    min-width: 0;
+    border: 2px solid #a88b5c;
+    background:
+        linear-gradient(145deg, #b58b68 0%, #61463b 40%, #202a27 100%);
+    box-shadow: inset 0 0 8px #0009;
+}
+
+.film-strip span:nth-child(2) {
+    background: linear-gradient(145deg, #c7a477, #755b50 48%, #272b29);
+}
+
+.film-strip span:nth-child(3) {
+    background: linear-gradient(145deg, #9a7771, #46363a 52%, #202722);
+}
+
+.film-strip span:nth-child(4) {
+    background: linear-gradient(145deg, #c09b70, #604c40 50%, #252a25);
+}
+
+.film-strip span::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid #ead6ad70;
+    background: linear-gradient(135deg, #fff3d522, transparent 55%);
+}
+.film-strip-second {
+    top: 110px;
+    left: 8%;
+    right: auto;
+    transform: rotate(-8deg);
+}
+
+/* REVISTA FRIENDS */
+
+.friends-magazine {
+    position: absolute;
+    z-index: 5;
+    width: 205px;
+    height: 270px;
+    right: 19%;
+    bottom: 38px;
+    padding: 13px 10px;
+    overflow: hidden;
+    transform: rotate(3deg);
+    border: 6px solid #f4eee2;
+    background: linear-gradient(145deg, #fffdf5 0%, #e9dfce 100%);
+    box-shadow: 0 12px 22px #0009;
+    color: #402b3d;
+    text-align: center;
+}
+
+.friends-magazine::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 2px solid #765078;
+    box-shadow: inset 0 0 0 3px #e9d8b8;
+    pointer-events: none;
+}
+
+.friends-magazine .magazine-title {
+    position: relative;
+    z-index: 2;
+    margin: 2px 0 0;
+    font-family: Arial, sans-serif;
+    font-size: 34px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    color: #3f2947;
+    text-shadow: 1px 2px #fff, 2px 3px #b7a9a0;
+}
+
+.friends-magazine .magazine-title span:nth-child(3n+1) { color: #db8a37; }
+.friends-magazine .magazine-title span:nth-child(3n+2) { color: #548b65; }
+.friends-magazine .magazine-title span:nth-child(3n) { color: #76528b; }
+
+.magazine-dots {
+    position: relative;
+    z-index: 2;
+    margin-top: 4px;
+    color: #a56a3b;
+    font-size: 14px;
+    letter-spacing: 4px;
+}
+
+.magazine-door {
+    position: absolute;
+    width: 118px;
+    height: 150px;
+    left: 37px;
+    bottom: 25px;
+    border: 9px solid #77527e;
+    border-bottom: 0;
+    background: linear-gradient(90deg, #e8d8bd 0 48%, #bda5c2 49% 100%);
+    box-shadow: inset 0 0 0 3px #e8d8bd;
+}
+
+.magazine-door::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 19px;
+    width: 66px;
+    height: 88px;
+    border: 5px solid #f4e8d6;
+    background: linear-gradient(135deg, #b5a0b6, #e5d4bc);
+}
+
+.magazine-door::after {
+    content: "●";
+    position: absolute;
+    right: 7px;
+    top: 65px;
+    color: #d4b46d;
+    font-size: 11px;
+}
+
+.magazine-caption {
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    bottom: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.2px;
+    color: #49334c;
+}
+
+/* DECORACIONES DE CRISTAL */
+
+.sparkle {
+    position: absolute;
+    color: #e5c78f;
+    animation: twinkle 3s ease-in-out infinite;
+    z-index: 5;
+}
+
+.s1 { top: 150px; left: 15%; font-size: 24px; }
+.s2 { top: 230px; right: 17%; font-size: 17px; animation-delay: 1s; }
+.s3 { top: 80px; left: 28%; font-size: 14px; animation-delay: 2s; }
+.s4 { bottom: 170px; right: 30%; font-size: 20px; animation-delay: .5s; }
+
+@keyframes twinkle {
+    0%, 100% { opacity: .35; transform: scale(.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* TEXTO INFERIOR */
+
+.bottom-content {
+    position: relative;
+    z-index: 6;
+    text-align: center;
+    margin-top: -2px;
+    padding-bottom: 24px;
+}
+
+.bottom-content p {
+    color: #dfc79f;
+    font-size: 17px;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin: 0 0 12px;
+}
+
+.message-button {
+    border: 1px solid var(--gold);
+    background: linear-gradient(135deg, #773b43, #49242c);
+    color: #f3dfba;
+    padding: 12px 32px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    box-shadow: 0 5px 20px #0004;
+}
+
+.message-button:hover {
+    background: #9a5660;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px #d7a65c35;
+}
+
+/* CARTA */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #080e0bdc;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.letter {
+    width: min(500px, 100%);
+    min-height: 380px;
+    padding: 35px;
+    position: relative;
+    background: linear-gradient(145deg, #f4e8d1, #e2d0ad);
+    color: #4a3028;
+    border: 5px double #a17a49;
+    box-shadow: 0 20px 60px #0009;
+    transform: translateY(60px) scale(.9);
+    transition: .6s cubic-bezier(.2,.8,.2,1);
+}
+
+.modal.active .letter {
+    transform: translateY(0) scale(1);
+}
+
+.letter::before {
+    content: "✧";
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    font-size: 25px;
+    color: #a17a49;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 500;
+    color: #713d3c;
+}
+
+.letter-decoration {
+    text-align: center;
+    color: #a17a49;
+    letter-spacing: 8px;
+}
+
+.letter textarea {
+    width: 100%;
+    min-height: 160px;
+    resize: vertical;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #49332a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.letter textarea::placeholder {
+    color: #947a62;
+}
+
+.close-button {
+    display: block;
+    margin: 15px auto 0;
+    border: 1px solid #956b49;
+    background: #713d3c;
+    color: #f4e8d1;
+    padding: 9px 25px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+}
+
+.letter-message {
+    width: 100%;
+    min-height: 170px;
+    color: #49332a;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    line-height: 1.6;
+    text-align: center;
+    white-space: pre-wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: 100%;
+        min-height: 100vh;
+        margin: 0;
+        padding: 6px;
+    }
+
+    .card {
+        min-height: calc(100vh - 12px);
+    }
+
+    .heading h1 {
+        letter-spacing: 2px;
+    }
+
+    .heading p {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .scene {
+        height: 590px;
+        min-height: 590px;
+    }
+
+    .cat-scene {
+        width: 440px;
+        height: 535px;
+        bottom: 95px;
+    }
+
+    .turntable {
+        width: 155px;
+        height: 115px;
+        left: 2%;
+        bottom: 145px;
+        padding: 5px;
+    }
+
+    .vinyl {
+        width: 75px;
+        height: 75px;
+        top: 8px;
+        left: 5px;
+    }
+
+    .vinyl::before {
+        width: 27px;
+        height: 27px;
+        top: 22px;
+        left: 22px;
+    }
+
+    .vinyl::after {
+        top: 30px;
+        left: 28px;
+        font-size: 9px;
+    }
+
+    .record-label {
+        font-size: 8px;
+        right: 5px;
+        top: 25px;
+    }
+
+    .record-label span {
+        font-size: 9px;
+    }
+
+    .needle {
+        width: 35px;
+    }
+
+    .lily {
+        width: 82px;
+        height: 108px;
+        right: 1%;
+        bottom: 42px;
+    }
+
+    .lily-left {
+        left: 28%;
+        bottom: 12px;
+        width: 65px;
+        height: 88px;
+    }
+
+    .film-strip {
+        width: 145px;
+        height: 56px;
+        right: 3%;
+        top: 15px;
+        padding: 8px 9px;
+        gap: 4px;
+    }
+
+    .friends-magazine {
+        width: 125px;
+        height: 170px;
+        right: 13%;
+        bottom: 35px;
+        border-width: 3px;
+        padding: 8px 5px;
+    }
+
+    .friends-magazine .magazine-title {
+        font-size: 19px;
+    }
+
+    .magazine-door {
+        width: 72px;
+        height: 90px;
+        left: 23px;
+        bottom: 20px;
+        border-width: 6px;
+    }
+
+    .magazine-door::before {
+        width: 37px;
+        height: 50px;
+        left: 9px;
+        top: 12px;
+        border-width: 3px;
+    }
+
+    .magazine-caption {
+        font-size: 6px;
+        bottom: 5px;
+    }
+
+    .bottom-content {
+        margin-top: 0;
+    }
+
+    .film-strip-second {
+    top: 75px;
+    left: 3%;
+    width: 90px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<div class="container">
+
+<div class="card">
+
+<div class="top-decoration">
+    ✧ ───────────── ✧ ───────────── ✧
+</div>
+
+<header class="heading">
+    <h1>The Perfect Night ⏾⋆</h1>
+    <p>Una noche tan especial como tú</p>
+</header>
+
+<div class="scene">
+
+    <div class="ambient-light"></div>
+
+    <!-- CINE: TIRA DE PELÍCULA -->
+
+    <div class="film-strip">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="film-strip film-strip-second">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- DESTELLOS -->
+
+    <div class="sparkle s1">✧</div>
+    <div class="sparkle s2">✦</div>
+    <div class="sparkle s3">✧</div>
+    <div class="sparkle s4">✦</div>
+
+    <!-- TOCADISCOS -->
+
+    <div class="turntable">
+        <div class="vinyl"></div>
+        <div class="needle"></div>
+
+        <div class="record-label">
+            NOW PLAYING
+            <span>THE WEEKND</span>
+            <span>MICHAEL JACKSON</span>
+            <span>ARTIC MONKEYS</span>
+            <span>SADE</span>
+            RECORDS
+        </div>
+    </div>
+
+    <!-- REVISTA FRIENDS -->
+    <div class="friends-magazine">
+        <div class="magazine-title">
+            <span>F</span><span>R</span><span>I</span><span>E</span><span>N</span><span>D</span><span>S</span>
+        </div>
+        <div class="magazine-dots">• • • • •</div>
+        <div class="magazine-door"></div>
+        <div class="magazine-caption">THE ONE WITH THE FRIENDS</div>
+    </div>
+
+    <!-- LIRIO DERECHO -->
+
+    <div class="lily">
+        <svg viewBox="0 0 160 190" role="img" aria-label="Lirio blanco con vetas rosadas y estambres">
+  <defs>
+    <linearGradient id="petalWhiteA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#fff7ef"/><stop offset="1" stop-color="#e8cbd0"/>
+    </linearGradient>
+    <linearGradient id="petalWhiteB" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".65" stop-color="#f5e5df"/><stop offset="1" stop-color="#dbaab5"/>
+    </linearGradient>
+    <linearGradient id="leafGreenA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9cae76"/><stop offset="1" stop-color="#354f36"/>
+    </linearGradient>
+  </defs>
+  <path d="M78 183 C82 145 78 111 81 78" fill="none" stroke="#58764b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M79 151 C49 125 25 124 13 137 C35 160 59 164 79 151Z" fill="url(#leafGreenA)" stroke="#354d36" stroke-width="1.5"/>
+  <path d="M80 135 C105 107 132 103 146 114 C130 139 105 148 80 135Z" fill="url(#leafGreenA)" stroke="#354d36" stroke-width="1.5"/>
+  <path d="M78 153 Q47 136 23 137 M82 137 Q112 118 138 116" fill="none" stroke="#b6c18e" stroke-width="1.4" opacity=".8"/>
+  <g transform="translate(80 78)" stroke="#c6a46b" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0 7 C-23 -10 -43 -42 -30 -67 C-9 -63 4 -27 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C-12 -24 -12 -60 7 -75 C26 -55 17 -17 0 7Z" fill="url(#petalWhiteB)"/>
+    <path d="M0 7 C12 -25 39 -55 57 -47 C61 -24 28 3 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C31 -5 65 -2 69 17 C54 37 20 25 0 7Z" fill="url(#petalWhiteB)"/>
+    <path d="M0 7 C21 26 29 58 10 69 C-12 58 -13 26 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C-20 29 -54 39 -67 19 C-61 -3 -27 -7 0 7Z" fill="url(#petalWhiteB)"/>
+    <g fill="none" stroke="#d88b9b" stroke-width="2" stroke-linecap="round" opacity=".9">
+      <path d="M0 7 Q-15 -22 -28 -59 M0 7 Q0 -29 7 -67 M0 7 Q25 -25 51 -44 M0 7 Q37 10 63 17 M0 7 Q11 37 10 62 M0 7 Q-35 16 -60 20"/>
+      <path d="M0 7 Q-7 -7 -12 -23 M0 7 Q8 -10 17 -25" stroke="#efb9c1" stroke-width="3"/>
+    </g>
+    <path d="M-3 4 Q0 -4 4 4" fill="none" stroke="#f7d7d9" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#b78b43" stroke-width="2" stroke-linecap="round">
+    <path d="M78 85 Q65 56 58 47 M81 83 Q83 51 91 39 M82 84 Q101 61 111 58 M79 85 Q76 54 74 34"/>
+  </g>
+  <g fill="#d7ae58" stroke="#98733c" stroke-width=".8">
+    <ellipse cx="57" cy="46" rx="4" ry="6" transform="rotate(-24 57 46)"/>
+    <ellipse cx="92" cy="38" rx="4" ry="6" transform="rotate(14 92 38)"/>
+    <ellipse cx="112" cy="57" rx="4" ry="6" transform="rotate(35 112 57)"/>
+    <ellipse cx="74" cy="33" rx="4" ry="6"/>
+  </g>
+</svg>
+    </div>
+
+    <!-- LIRIO IZQUIERDO -->
+
+    <div class="lily lily-left">
+        <svg viewBox="0 0 160 190" role="img" aria-label="Lirio blanco con vetas rosadas y estambres">
+  <defs>
+    <linearGradient id="petalWhiteA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffef8"/><stop offset=".48" stop-color="#fff7ef"/><stop offset="1" stop-color="#e8cbd0"/>
+    </linearGradient>
+    <linearGradient id="petalWhiteB" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/><stop offset=".65" stop-color="#f5e5df"/><stop offset="1" stop-color="#dbaab5"/>
+    </linearGradient>
+    <linearGradient id="leafGreenA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9cae76"/><stop offset="1" stop-color="#354f36"/>
+    </linearGradient>
+  </defs>
+  <path d="M78 183 C82 145 78 111 81 78" fill="none" stroke="#58764b" stroke-width="5" stroke-linecap="round"/>
+  <path d="M79 151 C49 125 25 124 13 137 C35 160 59 164 79 151Z" fill="url(#leafGreenA)" stroke="#354d36" stroke-width="1.5"/>
+  <path d="M80 135 C105 107 132 103 146 114 C130 139 105 148 80 135Z" fill="url(#leafGreenA)" stroke="#354d36" stroke-width="1.5"/>
+  <path d="M78 153 Q47 136 23 137 M82 137 Q112 118 138 116" fill="none" stroke="#b6c18e" stroke-width="1.4" opacity=".8"/>
+  <g transform="translate(80 78)" stroke="#c6a46b" stroke-width="1.5" stroke-linejoin="round">
+    <path d="M0 7 C-23 -10 -43 -42 -30 -67 C-9 -63 4 -27 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C-12 -24 -12 -60 7 -75 C26 -55 17 -17 0 7Z" fill="url(#petalWhiteB)"/>
+    <path d="M0 7 C12 -25 39 -55 57 -47 C61 -24 28 3 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C31 -5 65 -2 69 17 C54 37 20 25 0 7Z" fill="url(#petalWhiteB)"/>
+    <path d="M0 7 C21 26 29 58 10 69 C-12 58 -13 26 0 7Z" fill="url(#petalWhiteA)"/>
+    <path d="M0 7 C-20 29 -54 39 -67 19 C-61 -3 -27 -7 0 7Z" fill="url(#petalWhiteB)"/>
+    <g fill="none" stroke="#d88b9b" stroke-width="2" stroke-linecap="round" opacity=".9">
+      <path d="M0 7 Q-15 -22 -28 -59 M0 7 Q0 -29 7 -67 M0 7 Q25 -25 51 -44 M0 7 Q37 10 63 17 M0 7 Q11 37 10 62 M0 7 Q-35 16 -60 20"/>
+      <path d="M0 7 Q-7 -7 -12 -23 M0 7 Q8 -10 17 -25" stroke="#efb9c1" stroke-width="3"/>
+    </g>
+    <path d="M-3 4 Q0 -4 4 4" fill="none" stroke="#f7d7d9" stroke-width="3"/>
+  </g>
+  <g fill="none" stroke="#b78b43" stroke-width="2" stroke-linecap="round">
+    <path d="M78 85 Q65 56 58 47 M81 83 Q83 51 91 39 M82 84 Q101 61 111 58 M79 85 Q76 54 74 34"/>
+  </g>
+  <g fill="#d7ae58" stroke="#98733c" stroke-width=".8">
+    <ellipse cx="57" cy="46" rx="4" ry="6" transform="rotate(-24 57 46)"/>
+    <ellipse cx="92" cy="38" rx="4" ry="6" transform="rotate(14 92 38)"/>
+    <ellipse cx="112" cy="57" rx="4" ry="6" transform="rotate(35 112 57)"/>
+    <ellipse cx="74" cy="33" rx="4" ry="6"/>
+  </g>
+</svg>
+    </div>
+
+    <!-- GATO CALICÓ -->
+
+    <div class="cat-scene">
+
+    <svg class="cat-svg" viewBox="0 0 370 440">
+
+    <defs>
+
+        <linearGradient id="whiteGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff9e9"/>
+            <stop offset="100%" stop-color="#d6d0bc"/>
+        </linearGradient>
+
+        <linearGradient id="orangeGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#edaa60"/>
+            <stop offset="100%" stop-color="#a94c2e"/>
+        </linearGradient>
+
+        <linearGradient id="blackGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#39403b"/>
+            <stop offset="100%" stop-color="#111d19"/>
+        </linearGradient>
+
+        <linearGradient id="wineGlass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity=".8"/>
+            <stop offset="100%" stop-color="#b8d5ce" stop-opacity=".2"/>
+        </linearGradient>
+
+    </defs>
+
+    <!-- COLA -->
+
+    <path d="M240 320 Q320 310 320 255 Q320 225 295 240"
+        fill="none" stroke="#d5b77c" stroke-width="24"
+        stroke-linecap="round"/>
+
+    <path d="M240 320 Q320 310 320 255 Q320 225 295 240"
+        fill="none" stroke="#252a25" stroke-width="16"
+        stroke-linecap="round"/>
+
+    <path d="M300 241 Q317 226 320 250"
+        fill="none" stroke="#e5e0d0" stroke-width="10"
+        stroke-linecap="round"/>
+
+    <!-- CUERPO -->
+
+    <path d="M93 370 Q72 300 115 240
+             Q150 205 226 240
+             Q278 270 275 370
+             L275 395 L90 395 Z"
+        fill="url(#whiteGlass)" class="cat-outline"/>
+
+    <!-- MANCHAS CALICÓ CUERPO -->
+
+    <path d="M112 267 Q125 226 158 235
+             Q172 260 146 287
+             Q116 294 112 267Z"
+        fill="url(#orangeGlass)" class="glass-piece"/>
+
+    <path d="M220 248 Q263 249 268 293
+             Q251 316 226 293
+             Q205 276 220 248Z"
+        fill="url(#blackGlass)" class="glass-piece"/>
+
+    <path d="M104 325 Q125 310 144 332
+             Q145 364 110 365
+             Q94 351 104 325Z"
+        fill="url(#blackGlass)" class="glass-piece"/>
+
+    <path d="M214 338 Q252 314 265 349
+             Q268 373 230 375
+             Q205 368 214 338Z"
+        fill="url(#orangeGlass)" class="glass-piece"/>
+
+    <!-- PATAS -->
+
+    <path d="M100 350 Q84 390 110 401
+             L153 401 Q165 385 145 357Z"
+        fill="#f5ead8" class="cat-outline"/>
+
+    <path d="M205 355 Q190 386 210 401
+             L254 401 Q270 387 247 350Z"
+        fill="#f5ead8" class="cat-outline"/>
+
+    <path d="M111 388 L111 399 M132 388 L132 399"
+        stroke="#c6a46b" stroke-width="2"/>
+
+    <path d="M216 388 L216 399 M237 388 L237 399"
+        stroke="#c6a46b" stroke-width="2"/>
+
+    <!-- CABEZA -->
+
+    <g class="cat-head">
+
+        <!-- OREJAS -->
+
+        <path d="M105 145 L92 55 Q94 38 111 55 L157 105Z"
+            fill="url(#blackGlass)" class="cat-outline"/>
+
+        <path d="M207 105 L255 52 Q273 38 273 60 L263 151Z"
+            fill="url(#orangeGlass)" class="cat-outline"/>
+
+        <path d="M111 101 L105 69 L137 109Z"
+            fill="#bd7180" class="glass-piece"/>
+
+        <path d="M235 105 L260 69 L255 119Z"
+            fill="#d98d9c" class="glass-piece"/>
+
+        <!-- CABEZA -->
+
+        <path d="M91 126 Q93 76 160 82
+                 Q236 69 275 126
+                 Q302 191 258 245
+                 Q222 280 173 271
+                 Q112 275 87 227
+                 Q64 178 91 126Z"
+            fill="url(#whiteGlass)" class="cat-outline"/>
+
+        <!-- MANCHAS CABEZA -->
+
+        <path d="M93 128 Q101 85 146 87
+                 Q160 112 139 147
+                 Q111 160 93 128Z"
+            fill="url(#blackGlass)" class="glass-piece"/>
+
+        <path d="M210 89 Q260 81 273 134
+                 Q256 165 224 145
+                 Q202 126 210 89Z"
+            fill="url(#orangeGlass)" class="glass-piece"/>
+
+        <path d="M89 189 Q105 169 128 189
+                 Q132 216 104 224
+                 Q80 217 89 189Z"
+            fill="url(#orangeGlass)" class="glass-piece"/>
+
+        <!-- CARA BLANCA -->
+
+        <path d="M133 158 Q160 138 186 157
+                 Q216 139 240 164
+                 Q251 209 215 234
+                 Q183 257 149 232
+                 Q117 213 133 158Z"
+            fill="#f9efdc" class="glass-piece"/>
+
+        <!-- OJOS -->
+
+        <path d="M119 177 Q140 154 160 178
+                 Q143 203 122 186Z"
+            fill="#a6a66b" class="glass-piece"/>
+
+        <path d="M191 178 Q215 153 239 175
+                 Q231 199 207 191Z"
+            fill="#a6a66b" class="glass-piece"/>
+
+        <ellipse cx="142" cy="179" rx="5" ry="12" fill="#27372c"/>
+        <ellipse cx="215" cy="178" rx="5" ry="12" fill="#27372c"/>
+
+        <circle cx="144" cy="174" r="3" fill="#fff"/>
+        <circle cx="217" cy="173" r="3" fill="#fff"/>
+
+        <!-- NARIZ Y BOCA -->
+
+        <path d="M171 202 Q181 193 191 202 Q183 214 181 212Z"
+            fill="#d78d9c" stroke="#a66d72" stroke-width="2"/>
+
+        <path d="M181 212 Q174 222 163 217 M181 212 Q190 222 201 216"
+            fill="none" stroke="#76504a" stroke-width="2.5"
+            stroke-linecap="round"/>
+
+        <!-- MEJILLAS -->
+
+        <circle cx="130" cy="211" r="10" fill="#e8a1a4" opacity=".45"/>
+        <circle cx="230" cy="210" r="10" fill="#e8a1a4" opacity=".45"/>
+
+        <!-- BIGOTES -->
+
+        <path d="M122 208 L76 197 M123 217 L75 221
+                 M236 208 L283 194 M237 217 L286 220"
+            fill="none" stroke="#c6a46b" stroke-width="2"/>
+
+    </g>
+
+    <!-- PATA LEVANTADA -->
+
+    <path d="M246 287 Q278 270 291 294
+             L310 322 Q319 344 297 355
+             Q278 362 264 342 L238 321Z"
+        fill="#f5ead8" class="cat-outline"/>
+
+    <!-- COPA -->
+
+    <g class="sip-group">
+
+        <path d="M284 288 Q290 323 306 333"
+            fill="none" stroke="#d5b77c" stroke-width="12"
+            stroke-linecap="round"/>
+
+        <path d="M284 288 Q290 323 306 333"
+            fill="none" stroke="#f4eadb" stroke-width="6"
+            stroke-linecap="round"/>
+
+        <path d="M280 175 Q275 224 294 241
+                 Q308 255 323 241
+                 Q340 220 333 175Z"
+            fill="url(#wineGlass)"
+            stroke="#e8d7b4" stroke-width="4"/>
+
+        <path d="M280 202 Q307 210 336 202
+                 L332 224 Q311 246 293 224Z"
+            fill="#e6d9ad" opacity=".65"/>
+
+        <path d="M307 241 L307 281"
+            stroke="#e8d7b4" stroke-width="4"/>
+
+        <path d="M289 282 Q308 275 326 282"
+            fill="none" stroke="#e8d7b4" stroke-width="4"
+            stroke-linecap="round"/>
+
+        <path d="M290 185 L294 217"
+            stroke="#fff" stroke-width="3"
+            stroke-linecap="round" opacity=".8"/>
+
+        <path d="M299 254 Q314 259 327 250"
+            fill="none" stroke="#d5b77c" stroke-width="2"/>
+
+    </g>
+
+    </svg>
+    </div>
+
+    <!-- MESA -->
+
+    <div class="table"></div>
+
+</div>
+
+<!-- TEXTO Y BOTÓN -->
+
+<div class="bottom-content">
+    <p>Un poco de magía, un poco de vino, una gran compañía...</p>
+
+    <button class="message-button" onclick="openLetter()">
+        ✧ Abrir mensaje ✧
+    </button>
+</div>
+
+</div>
+</div>
+
+<!-- CARTA ANIMADA -->
+
+<div class="modal" id="letterModal" onclick="closeOutside(event)">
+
+    <div class="letter">
+
+        <div class="letter-decoration">✧ ───── ✧ ───── ✧</div>
+
+        <h2>Una pequeña carta</h2>
+
+        <div class="letter-message">
+Querida Mariana:
+        Que la vida te llene de exito, salud y amor toda la vida. Aunque no nos conocemos mucho, eres una persona muy linda, comprensiva y valiente, lo mejor para ti siempre. Te mereces toda la felicidad del mundo ꨄ︎
+        </div>
+
+        <div class="letter-decoration">✧ ───── ✧ ───── ✧</div>
+
+        <button class="close-button" onclick="closeLetter()">
+            Cerrar carta
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function openLetter() {
+    document.getElementById("letterModal").classList.add("active");
+}
+
+function closeLetter() {
+    document.getElementById("letterModal").classList.remove("active");
+}
+
+function closeOutside(event) {
+    if (event.target.id === "letterModal") {
+        closeLetter();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeLetter();
+    }
+});
+
+</script>
+
+</body>
+</html>
